@@ -21,13 +21,19 @@ bun run build  # static site in dist/
 
 ## Deploy (Coolify)
 
-Static site, no server or environment variables needed.
+Bun is not available in Coolify's default build environment, so the repo ships a `Dockerfile`: it
+builds the site in `oven/bun:1.3`, then serves `dist/` with `nginx:1.27-alpine` (config in
+`nginx.conf`). No environment variables needed.
 
-- Build pack: Nixpacks (or Static), with **Is it a static site?** enabled
-- Install: `bun install`
-- Build: `bun run build`
-- Publish directory: `dist`
+- Build pack: **Dockerfile** (Dockerfile location `/Dockerfile`)
+- Exposed port: `80`
 - Domain: `https://explainer.dao.intuition.box`
+
+To try the image locally:
+
+```sh
+docker build -t governance-explainer . && docker run --rm -p 8080:80 governance-explainer
+```
 
 ## Where things live
 
