@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { APP_URL } from '../data/links';
 import { LAYERS, STEPS, TALLY, TX_URL, short, type Layer, type Step } from '../data/tx';
 import { useInView } from '../hooks/useInView';
 
@@ -100,7 +101,11 @@ export function Walkthrough() {
 					<a href={TX_URL} target="_blank" rel="noreferrer" className="u-hash">
 						0x270f…86f9
 					</a>{' '}
-					on the Intuition testnet, decoded call by call.
+					on the Intuition testnet, decoded call by call. The same flow runs live in the{' '}
+					<a href={APP_URL} target="_blank" rel="noreferrer">
+						Mission 10 app
+					</a>
+					.
 				</p>
 
 				<div className="walk">

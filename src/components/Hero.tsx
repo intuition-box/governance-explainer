@@ -1,3 +1,4 @@
+import { APP_URL } from '../data/links';
 import { BoxMark } from './BoxMark';
 
 export function Hero() {
@@ -18,7 +19,11 @@ export function Hero() {
 					</p>
 					<p className="hero__proof">
 						Working on testnet today. <a href="#walkthrough">Follow one real vote</a>, from signature to
-						tally.
+						tally, or{' '}
+						<a href={APP_URL} target="_blank" rel="noreferrer">
+							try the Mission 10 app
+						</a>
+						.
 					</p>
 				</div>
 

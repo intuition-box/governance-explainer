@@ -7,6 +7,17 @@ Single-page web explainer for today's Intuition community demo. Vite + React 19 
 Files: `src/data/tx.ts` (all on-chain facts), `src/components/` Hero, Models, Scope, Walkthrough,
 Playground, Why, Future, Close (December + Under the hood), `src/styles.css`.
 
+## Live
+
+- Site: https://explainer.dao.intuition.box (repo intuition-box/governance-explainer, deployed by
+  Coolify from the Dockerfile).
+- A closable square card at the top links to the recorded demo
+  (https://www.youtube.com/watch?v=Ge1Rbc64MXE, this explainer is the first 12 minutes); closing is
+  remembered in localStorage.
+- Cross-links: hero and walkthrough link to the Mission 10 app
+  (https://liquid-voting.dao.intuition.box); the app's masthead and footer link back.
+- Link previews: Open Graph + Twitter card tags in index.html, image public/og.png.
+
 ## Story (in order)
 
 1. **Hero**: "Intuition.box decentralized governance", built 100% on claims made on the Intuition

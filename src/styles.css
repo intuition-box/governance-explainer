@@ -221,6 +221,142 @@ code {
 	min-width: 0;
 }
 
+/* ---------- video banner: small square card, top right, closable ---------- */
+
+.vbanner {
+	position: absolute;
+	top: 1.25rem;
+	right: max(1.25rem, env(safe-area-inset-right, 0px));
+	z-index: 5;
+	width: 12rem;
+	aspect-ratio: 1;
+	background: var(--ink);
+	color: var(--limestone);
+	box-shadow: 0 10px 30px rgba(21, 24, 28, 0.22);
+	animation: vbanner-in 0.5s var(--ease) 1.6s both;
+}
+
+.vbanner__link {
+	display: grid;
+	gap: 0.35rem;
+	padding: 0.6rem 0.6rem 0.75rem;
+	color: inherit;
+	text-decoration: none;
+}
+
+.vbanner__thumb {
+	position: relative;
+	display: block;
+	aspect-ratio: 16 / 9;
+	overflow: hidden;
+	background: var(--graphite);
+}
+
+.vbanner__thumb img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+	transition: transform 0.4s var(--ease);
+}
+
+.vbanner__link:hover .vbanner__thumb img {
+	transform: scale(1.05);
+}
+
+.vbanner__play {
+	position: absolute;
+	inset: 0;
+	margin: auto;
+	width: 2.6rem;
+	height: 2.6rem;
+	display: grid;
+	place-items: center;
+	border-radius: 50%;
+	background: var(--ultramarine);
+	color: var(--limestone);
+	font-size: 0.95rem;
+	padding-left: 0.15rem;
+}
+
+.vbanner__kicker {
+	font-size: 0.68rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: #9aa0ff;
+	margin-top: 0.2rem;
+}
+
+.vbanner__text {
+	font-size: 0.88rem;
+	line-height: 1.3;
+}
+
+.vbanner__link:hover .vbanner__text {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.vbanner__close {
+	position: absolute;
+	top: -0.7rem;
+	right: -0.7rem;
+	width: 1.75rem;
+	height: 1.75rem;
+	border-radius: 50%;
+	border: 1px solid var(--rule-strong);
+	background: var(--limestone);
+	color: var(--ink);
+	font: 600 1.05rem/1 var(--display);
+	cursor: pointer;
+	display: grid;
+	place-items: center;
+	padding: 0 0 0.1rem;
+}
+
+.vbanner__close:hover {
+	background: var(--ink);
+	color: var(--limestone);
+}
+
+@keyframes vbanner-in {
+	from {
+		opacity: 0;
+		transform: translateY(-0.6rem);
+	}
+}
+
+@media (max-width: 900px) {
+	.vbanner {
+		position: relative;
+		top: auto;
+		right: auto;
+		width: auto;
+		aspect-ratio: auto;
+		margin: 1.25rem max(20px, env(safe-area-inset-right, 0px)) 0 max(20px, env(safe-area-inset-left, 0px));
+	}
+	.vbanner__link {
+		grid-template-columns: 6.5rem 1fr;
+		align-items: center;
+		column-gap: 0.8rem;
+	}
+	.vbanner__thumb {
+		grid-row: span 2;
+	}
+	.vbanner__play {
+		width: 1.8rem;
+		height: 1.8rem;
+		font-size: 0.7rem;
+	}
+	.vbanner__kicker {
+		margin-top: 0;
+		align-self: end;
+	}
+	.vbanner__text {
+		align-self: start;
+	}
+}
+
 /* ---------- hero ---------- */
 
 .hero {
@@ -2038,6 +2174,10 @@ code {
 }
 
 @media (prefers-reduced-motion: reduce) {
+	.vbanner {
+		animation: none;
+	}
+
 	*,
 	*::before,
 	*::after {
